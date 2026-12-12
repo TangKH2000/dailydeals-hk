@@ -1,0 +1,976 @@
+<!doctype html>
+<html lang="zh-Hant-HK">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="description" content="每日著數雷達：每日更新香港優惠碼、外賣著數同演唱會搶飛資訊，全部嚟自官方來源核實，優惠碼一撳即 copy。" />
+    <link rel="icon" href="data:," />
+    <title>每日著數雷達深色版</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --paper: oklch(0.17 0.012 75);
+        --paper-2: oklch(0.21 0.012 75);
+        --row: oklch(0.19 0.012 75);
+        --line: oklch(0.30 0.01 75);
+        --line-soft: oklch(0.25 0.01 75);
+        --ink: oklch(0.93 0.008 75);
+        --muted: oklch(0.74 0.012 75);
+        --accent: oklch(0.88 0.24 128);
+        --accent-dim: oklch(0.88 0.24 128 / 0.14);
+        --red: oklch(0.68 0.20 25);
+        --red-dim: oklch(0.68 0.20 25 / 0.13);
+        --dark-on-accent: oklch(0.16 0.03 128);
+        --dark-on-red: oklch(0.15 0.03 25);
+        --font-display: "Space Grotesk", "Noto Sans TC", sans-serif;
+        --font-body: "Noto Sans TC", sans-serif;
+        --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", monospace;
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--paper);
+        background-image:
+          linear-gradient(oklch(0.93 0.008 75 / 0.025) 1px, transparent 1px),
+          linear-gradient(90deg, oklch(0.93 0.008 75 / 0.025) 1px, transparent 1px);
+        background-size: 44px 44px;
+        color: var(--ink);
+        font-family: var(--font-body);
+        font-size: 16px;
+        line-height: 1.65;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+        -webkit-font-smoothing: antialiased;
+      }
+      ::selection { background: var(--accent); color: var(--dark-on-accent); }
+      a { color: var(--accent); }
+      .wrap { max-width: 1140px; margin: 0 auto; padding: 0 20px; }
+      @media (min-width: 760px) { .wrap { padding: 0 40px; } }
+
+      .mono { font-family: var(--font-mono); }
+
+      /* ---------- Console header ---------- */
+      .console {
+        border-bottom: 1px solid var(--line);
+        position: relative;
+        overflow: hidden;
+      }
+      .console-scan {
+        position: absolute; inset: 0; pointer-events: none;
+        background: linear-gradient(100deg, transparent 42%, oklch(0.88 0.24 128 / 0.05) 50%, transparent 58%);
+        background-size: 280% 100%;
+        animation: scan 9s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      }
+      @keyframes scan {
+        0% { background-position: 120% 0; }
+        55%, 100% { background-position: -80% 0; }
+      }
+      .console-inner {
+        position: relative;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 26px;
+        align-items: center;
+        padding-top: 34px;
+        padding-bottom: 30px;
+      }
+      @media (min-width: 700px) {
+        .console-inner { grid-template-columns: 1fr auto; gap: 24px; }
+      }
+      .status-line {
+        font-family: var(--font-mono);
+        font-size: 12px;
+        letter-spacing: 0.08em;
+        color: var(--muted);
+        display: flex; flex-wrap: wrap; gap: 6px 18px;
+        margin: 0 0 18px;
+      }
+      .status-line .live { color: var(--accent); }
+      .status-line .live::before {
+        content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%;
+        background: var(--accent); margin-right: 7px; vertical-align: 1px;
+      }
+      h1 {
+        font-family: var(--font-display);
+        font-weight: 700;
+        font-size: clamp(42px, 9.5vw, 84px);
+        line-height: 1.04;
+        letter-spacing: 0.01em;
+        margin: 0;
+      }
+      h1 .radar-word { color: var(--accent); }
+      .tagline {
+        font-size: clamp(16px, 2.6vw, 20px);
+        font-weight: 500;
+        color: var(--ink);
+        margin: 14px 0 6px;
+      }
+      .subline { color: var(--muted); margin: 0 0 22px; font-size: 15px; }
+      .threads-btn {
+        display: inline-flex; align-items: center; gap: 10px; flex-wrap: wrap;
+        max-width: 100%;
+        min-height: 48px; padding: 10px 20px;
+        background: var(--accent); color: var(--dark-on-accent);
+        font-weight: 700; font-size: 15px; text-decoration: none;
+        border-radius: 4px;
+        transition: background-color 160ms cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .threads-btn:hover { background: oklch(0.92 0.22 128); }
+      .threads-btn svg { flex: none; }
+      .threads-btn .handle { font-family: var(--font-mono); font-weight: 600; font-size: 13px; }
+
+      /* Radar scope */
+      .radar-box { text-align: left; }
+      @media (min-width: 700px) { .radar-box { text-align: center; } }
+      .radar {
+        position: relative;
+        width: 132px; height: 132px;
+        border-radius: 50%;
+        border: 1px solid var(--line);
+        background:
+          radial-gradient(circle, transparent 0 32%, oklch(0.88 0.24 128 / 0.06) 32.5%, transparent 33.5%),
+          var(--paper-2);
+        overflow: hidden;
+        margin: 0;
+      }
+      @media (min-width: 700px) { .radar { margin: 0 auto; } }
+      @media (min-width: 760px) { .radar { width: 208px; height: 208px; } }
+      .radar::before, .radar::after {
+        content: ""; position: absolute; inset: 0; border-radius: 50%;
+      }
+      .radar::before {
+        background:
+          radial-gradient(circle, transparent 0 65%, oklch(0.88 0.24 128 / 0.10) 65.5%, transparent 66.5%),
+          linear-gradient(oklch(0.88 0.24 128 / 0.16) 1px, transparent 1px),
+          linear-gradient(90deg, oklch(0.88 0.24 128 / 0.16) 1px, transparent 1px);
+        background-size: 100% 100%, 100% 50.2%, 50.2% 100%;
+        background-position: center;
+      }
+      .radar-ring {
+        position: absolute; border: 1px solid oklch(0.88 0.24 128 / 0.22); border-radius: 50%;
+      }
+      .ring-a { inset: 24%; } .ring-b { inset: 38%; }
+      .sweep {
+        position: absolute; inset: 0; border-radius: 50%;
+        background: conic-gradient(from 0deg, oklch(0.88 0.24 128 / 0.55), oklch(0.88 0.24 128 / 0.10) 52deg, transparent 78deg);
+        animation: sweep 5.5s linear infinite;
+      }
+      @keyframes sweep { to { transform: rotate(360deg); } }
+      .blip { position: absolute; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px oklch(0.88 0.24 128 / 0.18); }
+      .blip.red { background: var(--red); box-shadow: 0 0 0 3px oklch(0.68 0.20 25 / 0.20); }
+      .blip-1 { top: 26%; left: 63%; } .blip-2 { top: 58%; left: 30%; } .blip-3 { top: 70%; left: 68%; }
+      .radar-caption {
+        font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.14em;
+        color: var(--muted); margin-top: 10px;
+      }
+      .radar-caption b { color: var(--red); font-weight: 700; }
+
+      /* ---------- Section scaffolding ---------- */
+      section { padding: 44px 0 8px; scroll-margin-top: 76px; }
+      .sec-head { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin-bottom: 8px; }
+      .sec-index {
+        font-family: var(--font-mono); font-size: 13px; font-weight: 700;
+        color: var(--accent); letter-spacing: 0.1em;
+      }
+      .sec-head h2 {
+        font-family: var(--font-display); font-weight: 700;
+        font-size: clamp(26px, 5vw, 38px); line-height: 1.15; margin: 0;
+      }
+      .sec-sub { color: var(--muted); font-size: 14px; font-family: var(--font-mono); letter-spacing: 0.02em; }
+      .sec-note { color: var(--muted); margin: 4px 0 20px; max-width: 62ch; }
+      .sec-rule { border: none; border-top: 1px solid var(--line); margin: 0 0 6px; }
+
+      /* ---------- 今日就完 ---------- */
+      .urgent { padding-top: 36px; }
+      .urgent .sec-index { color: var(--red); }
+      .urgent .sec-head h2 { font-size: clamp(32px, 6.5vw, 48px); color: var(--red); }
+      .urgent-grid { display: grid; gap: 16px; margin-top: 18px; }
+      @media (min-width: 820px) { .urgent-grid { grid-template-columns: 1fr 1fr; } }
+      .urgent-card {
+        background: var(--red-dim);
+        border: 1px solid oklch(0.68 0.20 25 / 0.45);
+        border-radius: 6px;
+        padding: 22px 22px 18px;
+        position: relative;
+      }
+      .deadline-tag {
+        display: inline-block;
+        background: var(--red); color: var(--dark-on-red);
+        font-family: var(--font-mono); font-weight: 700; font-size: 12px; letter-spacing: 0.08em;
+        padding: 4px 10px; border-radius: 3px; margin-bottom: 14px;
+      }
+      .price-big {
+        font-family: var(--font-mono); font-weight: 700;
+        font-size: clamp(40px, 7vw, 56px); line-height: 1; color: var(--ink);
+      }
+      .price-big.red { color: var(--red); }
+      .deal-title { font-size: 20px; font-weight: 700; margin: 10px 0 8px; line-height: 1.4; }
+      .deal-body { margin: 0 0 14px; color: oklch(0.88 0.01 75); font-size: 15.5px; }
+      .deal-meta {
+        font-family: var(--font-mono); font-size: 12.5px; color: var(--muted);
+        display: flex; flex-wrap: wrap; gap: 4px 20px; margin-top: 14px;
+      }
+      .deal-meta .valid { color: var(--ink); }
+      .urgent-card .deal-meta .valid { color: var(--red); font-weight: 700; }
+      .source-link {
+        color: var(--muted); text-decoration: underline; text-underline-offset: 3px;
+        display: inline-flex; align-items: center; min-height: 36px;
+        transition: color 140ms cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .source-link:hover { color: var(--accent); }
+
+      /* ---------- Code buttons ---------- */
+      .codes { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+      .code-btn {
+        display: inline-flex; align-items: center; gap: 10px;
+        min-height: 48px; padding: 8px 14px;
+        background: var(--paper); color: var(--ink);
+        border: 1px solid var(--accent); border-radius: 4px;
+        font-family: var(--font-mono); cursor: pointer;
+        transition: background-color 150ms cubic-bezier(0.22, 1, 0.36, 1), color 150ms cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .code-btn:hover { background: var(--accent-dim); }
+      .code-btn .prefix { font-size: 12px; color: var(--muted); white-space: nowrap; }
+      .code-btn .val { font-size: 16px; font-weight: 700; letter-spacing: 0.04em; white-space: nowrap; color: var(--accent); }
+      .code-btn svg { flex: none; opacity: 0.75; }
+      .code-btn.copied { background: var(--accent); border-color: var(--accent); }
+      .code-btn.copied .val, .code-btn.copied .prefix { color: var(--dark-on-accent); }
+      .code-btn.copied svg { color: var(--dark-on-accent); }
+      .urgent-card .code-btn { background: oklch(0.17 0.012 75 / 0.65); }
+
+      /* ---------- Nav ---------- */
+      .nav-strip {
+        position: sticky; top: 0; z-index: 40;
+        background: var(--paper);
+        border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+        margin-top: 40px;
+      }
+      .nav-strip .wrap { display: flex; flex-wrap: wrap; gap: 2px 4px; padding-top: 6px; padding-bottom: 6px; }
+      .nav-strip a {
+        color: var(--muted); text-decoration: none;
+        font-family: var(--font-mono); font-size: 13.5px;
+        display: inline-flex; align-items: center; min-height: 44px; padding: 4px 12px;
+        border-radius: 3px;
+        transition: color 140ms cubic-bezier(0.22, 1, 0.36, 1), background-color 140ms cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .nav-strip a:hover { color: var(--dark-on-accent); background: var(--accent); }
+      .nav-strip a.nav-urgent { color: var(--red); font-weight: 700; }
+      .nav-strip a.nav-urgent:hover { background: var(--red); color: var(--dark-on-red); }
+
+      /* ---------- Ledger rows (便利店) ---------- */
+      .ledger { border-top: 1px solid var(--line); margin-top: 16px; }
+      .ledger-row {
+        display: grid; grid-template-columns: 104px 1fr; gap: 6px 18px;
+        padding: 20px 4px;
+        border-bottom: 1px solid var(--line-soft);
+        transition: background-color 150ms cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .ledger-row:hover { background: var(--row); }
+      @media (min-width: 760px) { .ledger-row { grid-template-columns: 168px 1fr; padding: 24px 12px; } }
+      .ledger-price {
+        font-family: var(--font-mono); font-weight: 700;
+        font-size: clamp(21px, 3.4vw, 30px); line-height: 1.2; color: var(--accent);
+        padding-top: 2px;
+      }
+      .ledger-price small { display: block; font-size: 11px; font-weight: 400; color: var(--muted); letter-spacing: 0.1em; margin-top: 5px; }
+      .ledger-row h3 { font-size: 18px; font-weight: 700; margin: 0 0 6px; line-height: 1.45; }
+      .ledger-row .deal-body { margin-bottom: 8px; }
+      .mini-list { margin: 6px 0 10px; padding: 0; list-style: none; display: grid; gap: 5px; }
+      @media (min-width: 760px) { .mini-list { grid-template-columns: 1fr 1fr; gap: 5px 28px; } }
+      .mini-list li {
+        font-size: 15px; color: oklch(0.88 0.01 75);
+        padding-left: 16px; position: relative;
+      }
+      .mini-list li::before {
+        content: ""; position: absolute; left: 0; top: 11px;
+        width: 6px; height: 6px; background: var(--accent);
+      }
+      .mini-list li b { font-family: var(--font-mono); font-weight: 700; color: var(--ink); }
+
+      /* ---------- Feature rows (餐飲) ---------- */
+      .feature-row {
+        display: grid; gap: 8px 28px;
+        padding: 28px 4px;
+        border-bottom: 1px solid var(--line-soft);
+      }
+      @media (min-width: 820px) { .feature-row { grid-template-columns: 300px 1fr; padding: 34px 12px; } }
+      .feature-price { font-family: var(--font-mono); }
+      .feature-price .now { font-size: clamp(46px, 7vw, 68px); font-weight: 700; line-height: 1; color: var(--ink); }
+      .feature-price .now em { font-style: normal; color: var(--accent); }
+      .feature-price .was { color: var(--muted); font-size: 15px; margin-top: 8px; }
+      .feature-price .was s { text-decoration-thickness: 2px; text-decoration-color: var(--red); }
+      .feature-price .free-label { font-family: var(--font-display); font-size: clamp(34px, 5.5vw, 50px); font-weight: 700; color: var(--accent); line-height: 1.1; }
+      .feature-row h3 { font-size: clamp(20px, 3.4vw, 26px); font-weight: 900; margin: 0 0 10px; line-height: 1.4; }
+      .sticker-dots { display: flex; gap: 8px; margin: 14px 0 4px; align-items: center; }
+      .sticker-dots span { width: 16px; height: 16px; border-radius: 50%; border: 1px solid var(--line); }
+      .sticker-dots .d1 { background: oklch(0.88 0.24 128); } .sticker-dots .d2 { background: oklch(0.80 0.16 60); }
+      .sticker-dots .d3 { background: oklch(0.78 0.13 350); } .sticker-dots .d4 { background: oklch(0.80 0.10 230); }
+      .sticker-dots .d5 { background: oklch(0.82 0.14 300); } .sticker-dots .d6 { background: oklch(0.85 0.12 160); }
+      .sticker-dots small { font-family: var(--font-mono); color: var(--muted); font-size: 12px; margin-left: 4px; }
+
+      /* ---------- Full-width panel (外賣) ---------- */
+      .panel {
+        background: var(--paper-2);
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        padding: 26px 22px 20px;
+        margin-top: 18px;
+      }
+      @media (min-width: 820px) { .panel { padding: 36px 36px 26px; } }
+      .panel-top { display: grid; gap: 14px; }
+      @media (min-width: 820px) { .panel-top { grid-template-columns: auto 1fr; gap: 40px; align-items: start; } }
+      .panel-price { font-family: var(--font-mono); font-weight: 700; font-size: clamp(42px, 7vw, 64px); line-height: 1; color: var(--accent); white-space: nowrap; }
+      .panel h3 { font-size: clamp(20px, 3.4vw, 26px); font-weight: 900; margin: 0 0 10px; line-height: 1.4; }
+      .panel .codes { margin-top: 16px; }
+      .panel .code-btn { background: var(--paper); min-height: 54px; padding: 10px 18px; }
+      .panel .code-btn .val { font-size: 18px; }
+
+      /* ---------- Signal table (網購) ---------- */
+      .signal { border-top: 1px solid var(--line); margin-top: 16px; }
+      .signal-row {
+        display: grid; grid-template-columns: 1fr; gap: 8px;
+        padding: 22px 4px;
+        border-bottom: 1px solid var(--line-soft);
+        transition: background-color 150ms cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .signal-row:hover { background: var(--row); }
+      @media (min-width: 820px) {
+        .signal-row { grid-template-columns: 150px 1fr; gap: 6px 26px; padding: 26px 12px; }
+      }
+      .signal-price { font-family: var(--font-mono); font-weight: 700; font-size: clamp(22px, 3.4vw, 30px); color: var(--accent); line-height: 1.25; }
+      .signal-price small { display: block; font-family: var(--font-body); font-weight: 500; font-size: 13px; color: var(--muted); margin-top: 4px; }
+      .signal-row h3 { font-size: 18.5px; font-weight: 700; margin: 0 0 6px; line-height: 1.45; }
+      .signal-row .codes { margin-top: 10px; }
+      .signal-row .code-btn { min-height: 46px; }
+      .signal-row .code-btn .val { font-size: 14.5px; }
+
+      /* ---------- Compact rows (商場・銀行) ---------- */
+      .compact { border-top: 1px solid var(--line); margin-top: 16px; }
+      .compact-row {
+        display: grid; grid-template-columns: 1fr; gap: 4px 22px;
+        padding: 18px 4px; border-bottom: 1px solid var(--line-soft);
+      }
+      @media (min-width: 760px) { .compact-row { grid-template-columns: 190px 1fr; padding: 20px 12px; } }
+      .compact-price { font-family: var(--font-mono); font-weight: 700; font-size: 20px; color: var(--ink); }
+      .compact-price span { color: var(--accent); }
+      .compact-row h3 { font-size: 17.5px; font-weight: 700; margin: 0 0 4px; }
+      .compact-row .deal-body { font-size: 15px; margin-bottom: 6px; }
+
+      /* ---------- Ticket stubs (演唱會) ---------- */
+      .tickets { display: grid; gap: 16px; margin-top: 18px; }
+      .ticket {
+        display: grid; grid-template-columns: 1fr;
+        background: var(--paper-2);
+        border: 1px solid var(--line); border-radius: 6px; overflow: hidden;
+      }
+      @media (min-width: 820px) { .ticket { grid-template-columns: 1fr 218px; } }
+      .ticket-main { padding: 22px 22px 16px; }
+      .ticket-status {
+        display: inline-block; font-family: var(--font-mono); font-weight: 700; font-size: 13px;
+        letter-spacing: 0.06em; color: var(--dark-on-accent); background: var(--accent);
+        padding: 4px 10px; border-radius: 3px; margin-bottom: 12px;
+      }
+      .ticket-status.soon { background: var(--paper); color: var(--accent); border: 1px solid var(--accent); }
+      .ticket h3 { font-size: clamp(19px, 3.2vw, 24px); font-weight: 900; margin: 0 0 8px; line-height: 1.4; }
+      .ticket-stub {
+        border-top: 2px dashed var(--line);
+        padding: 18px 22px;
+        display: flex; flex-direction: column; justify-content: center; gap: 4px;
+        background: var(--row);
+      }
+      @media (min-width: 820px) { .ticket-stub { border-top: none; border-left: 2px dashed var(--line); } }
+      .ticket-stub .stub-label { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.14em; color: var(--muted); }
+      .ticket-stub .stub-price { font-family: var(--font-mono); font-weight: 700; font-size: 24px; color: var(--ink); }
+      .ticket-stub .stub-note { font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
+
+      /* ---------- Ad slots ---------- */
+      .ad-slot {
+        border: 1px dashed var(--line); border-radius: 6px;
+        padding: 22px; margin-top: 34px; text-align: center;
+        color: var(--muted);
+      }
+      .ad-slot .ad-label { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.22em; display: block; margin-bottom: 6px; }
+      .ad-slot p { margin: 0; font-size: 14px; }
+      .ad-slot.slim { padding: 14px 22px; }
+
+      /* ---------- Verify + footer ---------- */
+      .verify { padding-bottom: 20px; }
+      .verify-grid { display: grid; gap: 18px; margin-top: 16px; }
+      @media (min-width: 820px) { .verify-grid { grid-template-columns: repeat(3, 1fr); gap: 28px; } }
+      .verify-grid p { margin: 0; color: oklch(0.86 0.01 75); font-size: 15.5px; }
+      .verify-grid .step {
+        font-family: var(--font-mono); font-weight: 700; color: var(--accent);
+        font-size: 13px; letter-spacing: 0.1em; display: block; margin-bottom: 8px;
+      }
+      footer {
+        border-top: 1px solid var(--line);
+        margin-top: 48px; padding: 30px 0 40px;
+        color: var(--muted); font-size: 14.5px;
+      }
+      footer .foot-brand { font-family: var(--font-display); font-weight: 700; font-size: 20px; color: var(--ink); margin: 0 0 8px; }
+      footer p { margin: 0 0 6px; }
+      footer a { display: inline-flex; align-items: center; min-height: 36px; }
+
+      /* ---------- Toast ---------- */
+      .toast {
+        position: fixed; left: 50%; bottom: calc(18px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        transform: translate(-50%, 16px);
+        background: var(--accent); color: var(--dark-on-accent);
+        font-family: var(--font-mono); font-weight: 700; font-size: 14px;
+        padding: 12px 20px; border-radius: 4px;
+        opacity: 0; pointer-events: none;
+        transition: opacity 200ms cubic-bezier(0.22, 1, 0.36, 1), transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+        z-index: 90; max-width: calc(100vw - 32px); text-align: center;
+        box-shadow: 0 8px 28px oklch(0 0 0 / 0.45);
+      }
+      .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .sweep, .console-scan { animation: none; }
+        .toast, .code-btn, .source-link, .nav-strip a, .ledger-row, .signal-row, .threads-btn { transition: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ===== Console header ===== -->
+    <header class="console">
+      <div class="console-scan" aria-hidden="true"></div>
+      <div class="wrap console-inner">
+        <div>
+          <p class="status-line">
+            <span class="live">雷達運作中</span>
+            <span>每日更新，慳錢唔使諗</span>
+            <span>最後更新：2026 年 12 月 13 日</span>
+            <span>優惠以官方公佈為準</span>
+          </p>
+          <h1>每日著數<span class="radar-word">雷達</span></h1>
+          <p class="tagline">你嘅香港著數雷達｜優惠碼・外賣・演唱會搶飛</p>
+          <p class="subline">全部嚟自官方來源，逐個核實先出街。見到啱嘅碼，一撳即 copy，唔使打字。</p>
+          <a class="threads-btn" href="https://www.threads.com/@dailydeals_hk" target="_blank" rel="noopener">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v4M12 17.5v4M2.5 12h4M17.5 12h4"/></svg>
+            新優惠先喺 Threads 出 <span class="handle">@dailydeals_hk</span>
+          </a>
+        </div>
+        <div class="radar-box" aria-hidden="true">
+          <div class="radar">
+            <div class="radar-ring ring-a"></div>
+            <div class="radar-ring ring-b"></div>
+            <div class="sweep"></div>
+            <span class="blip blip-1"></span>
+            <span class="blip blip-2"></span>
+            <span class="blip red blip-3"></span>
+          </div>
+          <p class="radar-caption">掃描中 · 今日訊號 <b>2 個就完</b></p>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap">
+
+      <!-- ===== 今日就完 ===== -->
+      <section class="urgent" id="urgent" aria-labelledby="h-urgent">
+        <div class="sec-head">
+          <span class="sec-index">ALERT</span>
+          <h2 id="h-urgent">今日就完</h2>
+          <span class="sec-sub">2 個優惠 · KFC、Klook 12 月 13 日截止</span>
+        </div>
+        <p class="sec-note">KFC 同 Klook 迪士尼今日最後一日，今晚好落單喇。</p>
+        <div class="urgent-grid">
+
+          <article class="urgent-card">
+            <span class="deadline-tag">今日就完 · 12 月 13 日截止</span>
+            <div class="price-big">$49</div>
+            <h3 class="deal-title">KFC 巴辣香雞翼 12 件</h3>
+            <p class="deal-body">12 月 12 至 13 日（星期六、日）上午 11 點後供應。同場仲有 $50 六件雞；11 點前家鄉雞扒包買一送一。堂食／外賣自取，Stanley Plaza 及亞洲國際博覽館分店除外，送餐不適用。</p>
+            <div class="deal-meta">
+              <span class="valid">有效期：至 2026 年 12 月 13 日（今日就完）</span>
+              <a class="source-link" href="https://www.kfchk.com/" target="_blank" rel="noopener">來源：KFC 香港官網</a>
+            </div>
+          </article>
+
+          <article class="urgent-card">
+            <span class="deadline-tag">今日就完 · 23:59 截止</span>
+            <div class="price-big red">半價</div>
+            <h3 class="deal-title">Klook 香港迪士尼樂園門票半價</h3>
+            <p class="deal-body">用優惠碼加 PayMe 付款，訂單滿 HK$599 先用得，至 12 月 13 日 23:59 止。留意：優惠上限官方規則寫 HK$390、條款寫 HK$394，兩個數唔一致，落單前以官方條款為準。</p>
+            <div class="codes">
+              <button type="button" class="code-btn" data-code="DB12PMHKDL50">
+                <span class="prefix">優惠碼</span><span class="val">DB12PMHKDL50</span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              </button>
+            </div>
+            <div class="deal-meta">
+              <span class="valid">有效期：至 2026 年 12 月 13 日 23:59（今日就完）</span>
+              <a class="source-link" href="https://www.klook.com/en-HK/tetris/promo/double_days_2026/" target="_blank" rel="noopener">來源：Klook 官方 12.12 優惠頁</a>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- ===== Nav ===== -->
+      <nav class="nav-strip" aria-label="分類導航">
+        <div class="wrap">
+          <a class="nav-urgent" href="#urgent">今日就完</a>
+          <a href="#convenience">便利店</a>
+          <a href="#dining">餐飲</a>
+          <a href="#delivery">外賣</a>
+          <a href="#shopping">網購</a>
+          <a href="#mall-bank">商場・銀行</a>
+          <a href="#concerts">演唱會搶飛</a>
+          <a href="#verify">點樣核實</a>
+        </div>
+      </nav>
+
+      <!-- ===== 便利店 ===== -->
+      <section id="convenience" aria-labelledby="h-convenience">
+        <div class="sec-head">
+          <span class="sec-index">01</span>
+          <h2 id="h-convenience">便利店</h2>
+          <span class="sec-sub">7-Eleven・Circle K</span>
+        </div>
+        <hr class="sec-rule" />
+        <div class="ledger">
+
+          <article class="ledger-row">
+            <div class="ledger-price">$10<small>每件</small></div>
+            <div>
+              <h3>7-Eleven $10 Picks 指定貨品每件 $10</h3>
+              <p class="deal-body">指定貨品一律每件 $10，行過入去睇下有咩啱。</p>
+              <div class="deal-meta">
+                <span class="valid">有效期：至 2026 年 12 月 15 日</span>
+                <a class="source-link" href="https://www.7-eleven.hk/en/Promotions/10-Picks" target="_blank" rel="noopener">來源：7-Eleven 香港官網 $10 Picks 頁</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="ledger-row">
+            <div class="ledger-price">1+1<small>自由配</small></div>
+            <div>
+              <h3>7-Eleven Saver Combos 1+1 自由配</h3>
+              <p class="deal-body">Saver Combos 自由配搭，兩件一齊買平啲，組合以店內及官網公佈為準。</p>
+              <div class="deal-meta">
+                <span class="valid">有效期：以官方公佈為準</span>
+                <a class="source-link" href="https://www.7-eleven.hk/en/Promotions/Saver-Combos" target="_blank" rel="noopener">來源：7-Eleven 香港官網 Saver Combos 頁</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="ledger-row">
+            <div class="ledger-price">儲印花<small>換領</small></div>
+            <div>
+              <h3>7-Eleven Sanrio「Re-Play Retro Fun」印花換領</h3>
+              <p class="deal-body">儲齊 4 個印花加 $99 換遊戲機，或者加 $68 換許願錄音機。</p>
+              <div class="deal-meta">
+                <span class="valid">印花派發：至 2026 年 12 月 29 日・換領：至 2027 年 1 月 1 日</span>
+                <a class="source-link" href="https://www.7-eleven.hk/en/Promotions/collectible-programme" target="_blank" rel="noopener">來源：7-Eleven 香港官網 Sanrio 印花換領頁</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="ledger-row">
+            <div class="ledger-price">兩店<small>限定</small></div>
+            <div>
+              <h3>7-Eleven 《邦邦的日常》45 週年聯名精品</h3>
+              <p class="deal-body">只限兩間門市有售：尖沙咀海港城港威商場 4 樓 4015-6 號舖，及將軍澳天晉滙 3 期地下 G08 及 G08A 號舖。留意：價錢同完結日期以門市為準，出發前可以先打去分店問下有冇貨。</p>
+              <div class="deal-meta">
+                <span class="valid">有效期：以門市公佈為準</span>
+                <a class="source-link" href="https://www.instagram.com/p/DgrvUVIjVCM/" target="_blank" rel="noopener">來源：@7elevenhk 官方 Instagram 2026-12-08 帖文</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="ledger-row">
+            <div class="ledger-price">$24<small>起</small></div>
+            <div>
+              <h3>Circle K 麵包、午餐同自攜杯優惠</h3>
+              <ul class="mini-list">
+                <li>Pasco 麵包 <b>$24／2 件</b>（至 12 月 16 日）</li>
+                <li>1+1 組合加 <b>$5／$9／$10</b></li>
+                <li><b>$24</b> PIZZA BITE 午餐</li>
+                <li>自攜杯買飲品減 <b>$1</b></li>
+                <li>6 件 <b>$39</b>（至 12 月 13 日）</li>
+                <li>MTR PLARAIL 套裝 <b>$549</b>（至 2027 年 1 月 13 日）</li>
+              </ul>
+              <div class="deal-meta">
+                <span class="valid">有效期：各項不同，見上</span>
+                <a class="source-link" href="https://www.circlek.hk/hotpicks/deals" target="_blank" rel="noopener">來源：Circle K 香港官網 Deals 頁</a>
+              </div>
+            </div>
+          </article>
+
+        </div>
+
+        <div class="ad-slot" role="note" aria-label="廣告">
+          <span class="ad-label">廣告</span>
+          <p>廣告位：待接入 Google AdSense。</p>
+        </div>
+      </section>
+
+      <!-- ===== 餐飲 ===== -->
+      <section id="dining" aria-labelledby="h-dining">
+        <div class="sec-head">
+          <span class="sec-index">02</span>
+          <h2 id="h-dining">餐飲</h2>
+          <span class="sec-sub">麥當勞</span>
+        </div>
+        <hr class="sec-rule" />
+
+        <article class="feature-row">
+          <div class="feature-price">
+            <div class="now">$<em>78</em></div>
+            <div class="was">原價 <s>約 $112.5</s>・App 會員價</div>
+          </div>
+          <div>
+            <h3>麥當勞 意式香烤雞翼桶 16 件</h3>
+            <p class="deal-body">麥當勞 App 會員價。留意：呢個價錢嚟自麥當勞香港官方 Facebook，官網未有列出此價。</p>
+            <div class="deal-meta">
+              <span class="valid">有效期：以官方公佈為準</span>
+              <a class="source-link" href="https://www.mcdonalds.com.hk/" target="_blank" rel="noopener">來源：麥當勞香港官網（價錢來源：麥當勞香港官方 Facebook；連結為官網首頁）</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="feature-row">
+          <div class="feature-price">
+            <div class="free-label">免費送</div>
+            <div class="sticker-dots" aria-hidden="true">
+              <span class="d1"></span><span class="d2"></span><span class="d3"></span><span class="d4"></span><span class="d5"></span><span class="d6"></span>
+              <small>共 6 款貼紙</small>
+            </div>
+          </div>
+          <div>
+            <h3>麥當勞 Pokémon 第二浪 送珍藏貼紙</h3>
+            <p class="deal-body">2026 年 12 月 1 日上午 11 點起，用 App 買指定四道菜或大大啖套餐，隨機免費送 Pokémon 珍藏貼紙一款，共 6 款，送完即止；加 $9.50 可升級大大啖組合。供應時間 11:00–23:59，海洋公園、沙田馬場、跑馬地馬場分店除外。</p>
+            <div class="deal-meta">
+              <span class="valid">有效期：送完即止</span>
+              <a class="source-link" href="https://www.mcdonalds.com.hk/promotions/2026pokemon/" target="_blank" rel="noopener">來源：麥當勞香港官網 Pokémon 專頁</a>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- ===== 外賣 ===== -->
+      <section id="delivery" aria-labelledby="h-delivery">
+        <div class="sec-head">
+          <span class="sec-index">03</span>
+          <h2 id="h-delivery">外賣</h2>
+          <span class="sec-sub">foodpanda</span>
+        </div>
+        <hr class="sec-rule" />
+        <article class="panel">
+          <div class="panel-top">
+            <div class="panel-price">低至 7 折</div>
+            <div>
+              <h3>foodpanda 兩個優惠碼：7 折同 8 折</h3>
+              <p class="deal-body">PANDADEAL 喺指定餐廳滿 $150 享 7 折；20OFFDEC 滿 $200 享 8 折。留意：兩個碼只喺 2026 年 12 月 10 日核實過，落單前請喺結帳頁再核對一次用唔用得。</p>
+            </div>
+          </div>
+          <div class="codes">
+            <button type="button" class="code-btn" data-code="PANDADEAL">
+              <span class="prefix">滿 $150・7 折</span><span class="val">PANDADEAL</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            </button>
+            <button type="button" class="code-btn" data-code="20OFFDEC">
+              <span class="prefix">滿 $200・8 折</span><span class="val">20OFFDEC</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            </button>
+          </div>
+          <div class="deal-meta">
+            <span class="valid">有效期：以 foodpanda 結帳頁為準</span>
+            <a class="source-link" href="https://www.foodpanda.hk/" target="_blank" rel="noopener">來源：foodpanda 香港官網</a>
+          </div>
+        </article>
+      </section>
+
+      <!-- ===== 網購 ===== -->
+      <section id="shopping" aria-labelledby="h-shopping">
+        <div class="sec-head">
+          <span class="sec-index">04</span>
+          <h2 id="h-shopping">網購</h2>
+          <span class="sec-sub">KKday・iHerb・UNIQLO・屈臣氏・豐澤・Klook</span>
+        </div>
+        <hr class="sec-rule" />
+        <div class="signal">
+
+          <article class="signal-row">
+            <div class="signal-price">88 折<small>KKday・滿 $120</small></div>
+            <div>
+              <h3>KKday 雙 12 旅遊產品 88 折碼</h3>
+              <p class="deal-body">預訂期至 2026 年 12 月 14 日，訂單滿 $120 用得，按目的地揀返自己嗰個碼。快閃優惠已經喺 12 月 12 日結束。</p>
+              <div class="codes">
+                <button type="button" class="code-btn" data-code="D12JPOFF"><span class="prefix">日本</span><span class="val">D12JPOFF</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
+                <button type="button" class="code-btn" data-code="D12KROFF"><span class="prefix">韓國</span><span class="val">D12KROFF</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
+                <button type="button" class="code-btn" data-code="D12TWOFF"><span class="prefix">台灣</span><span class="val">D12TWOFF</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
+                <button type="button" class="code-btn" data-code="D12SEAOFF"><span class="prefix">東南亞</span><span class="val">D12SEAOFF</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
+                <button type="button" class="code-btn" data-code="D12HKOFF"><span class="prefix">香港產品</span><span class="val">D12HKOFF</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
+              </div>
+              <div class="deal-meta">
+                <span class="valid">有效期：預訂期至 2026 年 12 月 14 日・滿 $120</span>
+                <a class="source-link" href="https://www.kkday.com/zh-hk/promo/hk-double12" target="_blank" rel="noopener">來源：KKday 官方雙 12 專頁</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="signal-row">
+            <div class="signal-price">低至 8 折<small>iHerb</small></div>
+            <div>
+              <h3>iHerb 滿額 9 折・首單 8 折</h3>
+              <p class="deal-body">GOLDHK 滿 HK$700 享 9 折；新客首單用 NEW20 享 8 折。</p>
+              <div class="codes">
+                <button type="button" class="code-btn" data-code="GOLDHK"><span class="prefix">滿 HK$700・9 折</span><span class="val">GOLDHK</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
+                <button type="button" class="code-btn" data-code="NEW20"><span class="prefix">首單・8 折</span><span class="val">NEW20</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
+              </div>
+              <div class="deal-meta">
+                <span class="valid">有效期：以 iHerb 官方優惠頁為準</span>
+                <a class="source-link" href="https://hk.iherb.com/info/sales-and-offers" target="_blank" rel="noopener">來源：iHerb 香港官方優惠頁</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="signal-row">
+            <div class="signal-price">減 $100<small>Klook・PayMe</small></div>
+            <div>
+              <h3>Klook 年終優惠 PayMe 碼</h3>
+              <p class="deal-body">用 PayMe 付款先用得，揀返啱自己張單嗰個碼。</p>
+              <div class="codes">
+                <button type="button" class="code-btn" data-code="PM26DEC20"><span class="prefix">滿 $388 減 $20</span><span class="val">PM26DEC20</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
+                <button type="button" class="code-btn" data-code="PM26DEC40"><span class="prefix">滿 $888 減 $40</span><span class="val">PM26DEC40</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
+                <button type="button" class="code-btn" data-code="PM26HT100D"><span class="prefix">全球酒店滿 $1,000 減 $100</span><span class="val">PM26HT100D</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
+              </div>
+              <div class="deal-meta">
+                <span class="valid">有效期：以 Klook 年終優惠頁為準</span>
+                <a class="source-link" href="https://www.klook.com/en-HK/tetris/promo/joyfuldeals/" target="_blank" rel="noopener">來源：Klook 官方年終優惠頁</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="signal-row">
+            <div class="signal-price">$79 起<small>UNIQLO 女裝</small></div>
+            <div>
+              <h3>UNIQLO 女裝期間限定優惠</h3>
+              <ul class="mini-list">
+                <li>HEATTECH <b>$79／$99</b></li>
+                <li>Hybrid 羽絨連帽外套 <b>$599</b>（原價 $799）</li>
+                <li>PUFFTECH 外套 <b>$299</b>（原價 $399）</li>
+              </ul>
+              <div class="deal-meta">
+                <span class="valid">有效期：至 2026 年 12 月 17 日</span>
+                <a class="source-link" href="https://www.uniqlo.com.hk/zh_HK/c/limitedoffers-women.html" target="_blank" rel="noopener">來源：UNIQLO 香港官網女裝期間限定頁</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="signal-row">
+            <div class="signal-price">買一送一<small>屈臣氏</small></div>
+            <div>
+              <h3>屈臣氏 12.12 Salebration</h3>
+              <p class="deal-body">指定貨品買一送一、第二件半價等優惠，詳情睇官方專頁。</p>
+              <div class="deal-meta">
+                <span class="valid">有效期：至 2026 年 12 月 17 日</span>
+                <a class="source-link" href="https://www.watsons.com.hk/zh-hk/promo-salebration26" target="_blank" rel="noopener">來源：屈臣氏香港官網 12.12 Salebration 頁</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="signal-row">
+            <div class="signal-price">低至 37 折<small>豐澤・聖誕</small></div>
+            <div>
+              <h3>豐澤 聖誕優惠 禮品低至 37 折</h3>
+              <p class="deal-body">聖誕禮品低至 37 折；新客仲有 $500 迎新禮包。</p>
+              <div class="deal-meta">
+                <span class="valid">有效期：2026 年 11 月 16 日至 2027 年 1 月 3 日</span>
+                <a class="source-link" href="https://www.fortress.com.hk/zh-hk/promotion/xmas" target="_blank" rel="noopener">來源：豐澤官網聖誕優惠頁</a>
+              </div>
+            </div>
+          </article>
+
+        </div>
+
+        <div class="ad-slot slim" role="note" aria-label="廣告">
+          <span class="ad-label">廣告</span>
+          <p>廣告位：待接入 Google AdSense。</p>
+        </div>
+      </section>
+
+      <!-- ===== 商場・銀行 ===== -->
+      <section id="mall-bank" aria-labelledby="h-mall-bank">
+        <div class="sec-head">
+          <span class="sec-index">05</span>
+          <h2 id="h-mall-bank">商場・銀行</h2>
+          <span class="sec-sub">AIRSIDE・HSBC</span>
+        </div>
+        <hr class="sec-rule" />
+        <div class="compact">
+
+          <article class="compact-row">
+            <div class="compact-price">會員<span>獎賞</span></div>
+            <div>
+              <h3>AIRSIDE 聖誕購物獎賞</h3>
+              <p class="deal-body">NF Touch 會員專享聖誕購物獎賞，獎賞內容以 AIRSIDE 官方公佈為準。</p>
+              <div class="deal-meta">
+                <span class="valid">有效期：至 2027 年 1 月 3 日</span>
+                <a class="source-link" href="https://www.airside.com.hk/" target="_blank" rel="noopener">來源：AIRSIDE 官網</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="compact-row">
+            <div class="compact-price">信用卡<span>回贈</span></div>
+            <div>
+              <h3>HSBC Red Hot Offers 冬日賞</h3>
+              <p class="deal-body">滙豐信用卡冬日賞回贈優惠。留意：部分回贈要預先喺 App 登記先有，登記咗先好去消費。</p>
+              <div class="deal-meta">
+                <span class="valid">有效期：以 Red Hot Offers 頁面為準</span>
+                <a class="source-link" href="https://www.redhotoffers.hsbc.com.hk/" target="_blank" rel="noopener">來源：HSBC Red Hot Offers 官方頁</a>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- ===== 演唱會搶飛 ===== -->
+      <section id="concerts" aria-labelledby="h-concerts">
+        <div class="sec-head">
+          <span class="sec-index">06</span>
+          <h2 id="h-concerts">演唱會搶飛</h2>
+          <span class="sec-sub">只用官方售票平台資料</span>
+        </div>
+        <p class="sec-note">飛價、場地、開賣時間全部照官方售票頁寫，唔經黃牛。</p>
+        <div class="tickets">
+
+          <article class="ticket">
+            <div class="ticket-main">
+              <span class="ticket-status soon">12 月 15 日開賣</span>
+              <h3>KYUHYUN 亞洲巡迴香港站</h3>
+              <p class="deal-body">2027 年 2 月 13 至 14 日，亞洲國際博覽館 10 號館。2026 年 12 月 15 日上午 10 點公開發售，mark 定日子較定鬧鐘。</p>
+              <div class="deal-meta">
+                <a class="source-link" href="https://shows.cityline.com/en/2027/kyuhyuncontinue.html" target="_blank" rel="noopener">來源：Cityline 官方售票頁</a>
+              </div>
+            </div>
+            <div class="ticket-stub">
+              <span class="stub-label">票價 TICKETS</span>
+              <span class="stub-price">$999–$1,699</span>
+              <span class="stub-note">亞洲國際博覽館 10 號館</span>
+            </div>
+          </article>
+
+          <article class="ticket">
+            <div class="ticket-main">
+              <span class="ticket-status">已經開賣</span>
+              <h3>JEONGHAN X JOSHUA 《JOURNEY INTO [DREAMING]》香港站</h3>
+              <p class="deal-body">2027 年 2 月 20 至 21 日，亞洲國際博覽館 Arena。</p>
+              <div class="deal-meta">
+                <a class="source-link" href="https://shows.cityline.com/en/2027/journeyintodreaming.html" target="_blank" rel="noopener">來源：Cityline 官方售票頁</a>
+              </div>
+            </div>
+            <div class="ticket-stub">
+              <span class="stub-label">票價 TICKETS</span>
+              <span class="stub-price">$899–$2,099</span>
+              <span class="stub-note">亞洲國際博覽館 Arena</span>
+            </div>
+          </article>
+
+          <article class="ticket">
+            <div class="ticket-main">
+              <span class="ticket-status">已經開賣</span>
+              <h3>NEXZ 香港站</h3>
+              <p class="deal-body">2027 年 2 月 14 日，亞洲國際博覽館 5 號館。2026 年 12 月 9 日上午 10 點公開發售。</p>
+              <div class="deal-meta">
+                <a class="source-link" href="https://shows.cityline.com/en/2027/nexzgssaucin.html" target="_blank" rel="noopener">來源：Cityline 官方售票頁</a>
+              </div>
+            </div>
+            <div class="ticket-stub">
+              <span class="stub-label">票價 TICKETS</span>
+              <span class="stub-price">$799–$1,699</span>
+              <span class="stub-note">亞洲國際博覽館 5 號館</span>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- ===== 核實方法 ===== -->
+      <section class="verify" id="verify" aria-labelledby="h-verify">
+        <div class="sec-head">
+          <span class="sec-index">07</span>
+          <h2 id="h-verify">我哋點樣核實優惠</h2>
+        </div>
+        <hr class="sec-rule" />
+        <div class="verify-grid">
+          <p><span class="step">STEP 01 · 只用官方</span>呢度每個優惠，都只會嚟自商戶官網、商戶官方社交帳號，或者官方售票平台（例如 Cityline），逐個對過先會出街。</p>
+          <p><span class="step">STEP 02 · 線索要核實</span>第三方著數網站、討論區同網友報料，我哋只會當係線索：跟住條線去返官方來源核實到，先會收錄；核實唔到嘅，幾抵都唔出。優惠碼逐字照官方公佈嘅寫法，唔會改、唔會作。</p>
+          <p><span class="step">STEP 03 · 以官方為準</span>價錢、條款同供應情況最終以官方為準。如果見到邊個優惠過咗期或者資料有出入，嚟 Threads 話返我哋知，我哋會即刻跟進。</p>
+        </div>
+      </section>
+
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <p class="foot-brand">每日著數雷達</p>
+        <p>每日更新，慳錢唔使諗。最新優惠同快閃消息：<a href="https://www.threads.com/@dailydeals_hk" target="_blank" rel="noopener">Threads @dailydeals_hk</a></p>
+        <p class="mono" style="font-size:13px;">最後更新：2026 年 12 月 13 日</p>
+      </div>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script>
+      (function () {
+        var toast = document.getElementById('toast');
+        var toastTimer = null;
+        function showToast(msg) {
+          toast.textContent = msg;
+          toast.classList.add('show');
+          if (toastTimer) clearTimeout(toastTimer);
+          toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 2400);
+        }
+        function fallbackCopy(text) {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          var ok = false;
+          try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+          document.body.removeChild(ta);
+          return ok;
+        }
+        var buttons = document.querySelectorAll('.code-btn');
+        buttons.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var code = btn.getAttribute('data-code');
+            var done = function (success) {
+              if (success) {
+                var valEl = btn.querySelector('.val');
+                var original = valEl.textContent;
+                btn.classList.add('copied');
+                valEl.textContent = '已複製';
+                showToast('已複製優惠碼：' + code);
+                setTimeout(function () {
+                  btn.classList.remove('copied');
+                  valEl.textContent = original;
+                }, 2000);
+              } else {
+                showToast('複製唔到，手動抄低：' + code);
+              }
+            };
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(code).then(function () { done(true); }, function () { done(fallbackCopy(code)); });
+            } else {
+              done(fallbackCopy(code));
+            }
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>
